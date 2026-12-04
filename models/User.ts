@@ -1,8 +1,8 @@
-import mongoose, { model, Schema, Types } from "mongoose";
+import mongoose, { model, Schema, Types } from 'mongoose';
 
-export type UserRole = "STORE_MANAGER" | "SUPPORT" | "ADMIN" | "CUSTOMER";
+export type UserRole = 'STORE_MANAGER' | 'SUPPORT' | 'ADMIN' | 'CUSTOMER';
 
-export type UserStatus = "PENDING_VERIFICATION" | "SUSPENDED" | "ACTIVE";
+export type UserStatus = 'PENDING_VERIFICATION' | 'SUSPENDED' | 'ACTIVE';
 
 export interface IUser {
   firstName: string;
@@ -10,6 +10,7 @@ export interface IUser {
 
   phone: string;
   phoneVerifiedAt?: Date;
+  phoneVerifiedCodeHash?: string;
   smsMarketingConsent: boolean;
 
   email?: string;
@@ -56,6 +57,10 @@ const userSchema = new Schema<IUser>(
       type: Boolean,
       default: false,
     },
+    phoneVerifiedCodeHash: {
+      type: String,
+      default: null,
+    },
 
     email: {
       type: String,
@@ -72,14 +77,14 @@ const userSchema = new Schema<IUser>(
 
     role: {
       type: String,
-      enum: ["STORE_MANAGER", "SUPPORT", "ADMIN", "CUSTOMER"],
-      default: "CUSTOMER",
+      enum: ['STORE_MANAGER', 'SUPPORT', 'ADMIN', 'CUSTOMER'],
+      default: 'CUSTOMER',
       required: true,
     },
     status: {
       type: String,
-      enum: ["PENDING_VERIFICATION", "SUSPENDED", "ACTIVE"],
-      default: "PENDING_VERIFICATION",
+      enum: ['PENDING_VERIFICATION', 'SUSPENDED', 'ACTIVE'],
+      default: 'PENDING_VERIFICATION',
       required: true,
     },
 
@@ -101,7 +106,7 @@ const userSchema = new Schema<IUser>(
     addresses: [
       {
         type: Schema.Types.ObjectId,
-        ref: "Address",
+        ref: 'Address',
       },
     ],
 
@@ -112,6 +117,6 @@ const userSchema = new Schema<IUser>(
   },
 );
 
-const User = mongoose.models.User || model<IUser>("User", userSchema);
+const User = mongoose.models.User || model<IUser>('User', userSchema);
 
 export default User;
