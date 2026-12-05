@@ -11,6 +11,7 @@ export interface IUser {
   phone: string;
   phoneVerifiedAt?: Date;
   phoneVerifiedCodeHash?: string;
+  phoneVerifiedCodeExpiresAt?: Date;
   smsMarketingConsent: boolean;
 
   email?: string;
@@ -61,6 +62,7 @@ const userSchema = new Schema<IUser>(
       type: String,
       default: null,
     },
+    phoneVerifiedCodeExpiresAt: Date,
 
     email: {
       type: String,

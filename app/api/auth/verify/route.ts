@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
     if (!success || !data)
       return NextResponse.json(
-        { message: error.message, data: null },
+        { message: error.issues[0]?.message ?? 'درخواست نامعتبر است.', data: null },
         { status: 400 },
       );
 
@@ -22,10 +22,10 @@ export async function POST(req: NextRequest) {
     if (!verifyData.success || !verifyData.data)
       return NextResponse.json(
         {
-          message: verifyData.error.message,
+          message: verifyData.error?.message ?? 'خطا در تأیید شماره موبایل',
           data: null,
         },
-        { status: verifyData.error.status },
+        { status: verifyData.error?.status ?? 500 },
       );
 
     const ctx = await cookies();

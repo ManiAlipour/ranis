@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
 
     if (!success || !data)
       return NextResponse.json(
-        { data: null, messge: error.message },
+        { data: null, message: error.issues[0]?.message ?? 'درخواست نامعتبر است.' },
         { status: 400 },
       );
 
@@ -24,8 +24,11 @@ export async function POST(req: NextRequest) {
 
     if (!registerData.success || !registerData.data)
       return NextResponse.json(
-        { message: registerData.error.message, data: null },
-        { status: registerData.error.status },
+        {
+          message: registerData.error?.message ?? 'خطا در ثبت‌نام',
+          data: null,
+        },
+        { status: registerData.error?.status ?? 500 },
       );
 
     return NextResponse.json(

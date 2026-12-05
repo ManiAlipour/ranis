@@ -33,6 +33,12 @@ export const registerUserSchema = z
 export const loginUserSchema = z
   .object({
     phone: iranianMobileSchema,
+    action: z.enum(['SMS_CODE', 'PASSWORD']).default('SMS_CODE'),
+    password: z.string().min(1).max(128).optional(),
+  })
+  .refine((data) => data.action !== 'PASSWORD' || Boolean(data.password), {
+    message: 'گذرواژه الزامی است',
+    path: ['password'],
   })
   .strict();
 
