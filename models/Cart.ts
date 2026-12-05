@@ -1,4 +1,5 @@
 import mongoose, { model, Schema, Types } from "mongoose";
+import Product from "@/models/Product";
 
 export interface ICartItem {
     productId: Types.ObjectId;
@@ -43,6 +44,21 @@ const cartSchema = new Schema<ICart>(
     },
     { timestamps: true },
 );
+
+cartSchema.pre("save", async function () {
+    let totalItems = 0;
+    let totalPrice = 0;
+    for (const item of this.products) {
+        const product = await Product.findById(item.productId).select("variant").lean();
+        const variant = product?.variant.find((entry: import("@/models/Product").IProductVariant) => entry.sku === item.sku);
+        if (variant) {
+            totalItems += item.count;
+            totalPrice += variant.price * item.count;
+        }
+    }
+    this.totalItems = totalItems;
+    this.totalPrice = totalPrice;
+});
 
 const Cart = mongoose.models.Cart || model<ICart>("Cart", cartSchema);
 

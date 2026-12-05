@@ -1,0 +1,2 @@
+import connectDB from '@/utils/db';import Product from '@/models/Product';import { NextResponse } from 'next/server';import {fail,bad} from '@/lib/api';
+export async function GET(_req:Request,ctx:RouteContext<'/api/products/[id]'>){try{await connectDB();const {id}=await ctx.params;const product=await Product.findOne({$or:[{_id:id},{slug:id}],isActive:true}).lean();if(!product)return bad('محصول یافت نشد.',404);void Product.updateOne({_id:product._id},{$inc:{viewCount:1}});return NextResponse.json({message:'',data:product});}catch(e){return fail(e);}}

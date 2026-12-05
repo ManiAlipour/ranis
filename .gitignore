@@ -8,7 +8,9 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+/.agents
+/.aws
+/.gapcode
 # testing
 /coverage
 

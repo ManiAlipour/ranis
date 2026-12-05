@@ -91,7 +91,7 @@ export async function verifyUser(code: string, phone: string) {
 
     const tokenExpireAt = 30 * 24 * 60 * 60;
     const token = generateToken(
-      { userId: user._id, role: user.role },
+      { userId: user._id.toString(), role: user.role },
       tokenExpireAt,
     );
 
