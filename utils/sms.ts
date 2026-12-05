@@ -1,6 +1,5 @@
 import 'server-only';
-
-const SMS_IR_VERIFY_URL = 'https://api.sms.ir/v1/send/verify';
+import { SMS_CONSTS } from '@/const/sms';
 
 type SmsIrSuccessResponse = {
   status: number;
@@ -20,10 +19,10 @@ type SendVerificationSmsOptions = {
 export async function sendVerificationSms({
   mobile,
   code,
-  parameterName = 'Code',
+  parameterName = 'CODE',
 }: SendVerificationSmsOptions): Promise<SmsIrSuccessResponse['data']> {
   const apiKey = process.env.SMS_IR_API_KEY;
-  const templateId = Number(process.env.SMS_IR_TEMPLATE_ID);
+  const templateId = Number(SMS_CONSTS.AUTH_TEMPLATE_ID);
 
   if (!apiKey) {
     throw new Error('Missing SMS_IR_API_KEY environment variable');
@@ -41,7 +40,7 @@ export async function sendVerificationSms({
     throw new Error('SMS template parameter name is required');
   }
 
-  const response = await fetch(SMS_IR_VERIFY_URL, {
+  const response = await fetch(SMS_CONSTS.SMS_IR_VERIFY_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

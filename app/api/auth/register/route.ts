@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       );
 
     return NextResponse.json(
-      { message: 'کد با موفقیت ارسال شد', data: registerData.data.user },
+      { message: 'کد با موفقیت ارسال شد', data: registerData.data },
       { status: 201 },
     );
   } catch (error) {
