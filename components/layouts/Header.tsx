@@ -19,16 +19,36 @@ function Header() {
   return (
     <header className="border-b border-[var(--border-subtle)] bg-white">
       <div className="mx-auto flex min-h-[68px] max-w-[1360px] items-center justify-between gap-2 px-4 py-2.5 sm:min-h-[76px] sm:gap-4 sm:px-6 sm:py-3 lg:gap-6 lg:px-8">
-        <Link href="/" aria-label="رانیس استایل، صفحه اصلی" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <Image src="/images/logo.webp" alt="" width={42} height={42} className="h-9 w-9 object-contain sm:h-[42px] sm:w-[42px]" />
+        <Link
+          href="/"
+          aria-label="رانیس استایل، صفحه اصلی"
+          className="flex shrink-0 items-center gap-2 sm:gap-2.5"
+        >
+          <Image
+            src="/images/logo.webp"
+            alt=""
+            width={42}
+            height={42}
+            className="h-9 w-9 object-contain sm:h-[42px] sm:w-[42px]"
+          />
           <span className="whitespace-nowrap text-xl font-black leading-none tracking-tight text-[var(--text-primary)] sm:text-[23px]">
-            رانیس <span className="text-[10px] font-normal tracking-normal text-[var(--text-secondary)]">استایل</span>
+            رانیس{' '}
+            <span className="text-[10px] font-normal tracking-normal text-[var(--text-secondary)]">
+              استایل
+            </span>
           </span>
         </Link>
 
-        <nav aria-label="منوی اصلی" className="hidden shrink-0 items-center gap-5 text-[13px] font-medium text-[var(--text-secondary)] xl:flex 2xl:gap-7">
+        <nav
+          aria-label="منوی اصلی"
+          className="hidden shrink-0 items-center gap-5 text-[13px] font-medium text-[var(--text-secondary)] xl:flex 2xl:gap-7"
+        >
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="whitespace-nowrap py-2 transition-colors hover:text-[var(--text-primary)]">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap py-2 transition-colors hover:text-[var(--text-primary)]"
+            >
               {link.title}
             </Link>
           ))}
@@ -47,9 +67,16 @@ function Header() {
         </div>
       </div>
 
-      <nav aria-label="منوی اصلی" className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-[var(--border-subtle)] px-3 py-2.5 text-[13px] font-medium text-[var(--text-secondary)] sm:gap-x-4 sm:px-6 xl:hidden">
+      <nav
+        aria-label="منوی اصلی"
+        className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-[var(--border-subtle)] px-3 py-2.5 text-[13px] font-medium text-[var(--text-secondary)] sm:gap-x-4 sm:px-6 xl:hidden"
+      >
         {LINKS.map((link) => (
-          <Link key={link.href} href={link.href} className="inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] sm:text-[13px]">
+          <Link
+            key={link.href}
+            href={link.href}
+            className="inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-xs transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] sm:text-[13px]"
+          >
             {link.title}
           </Link>
         ))}
