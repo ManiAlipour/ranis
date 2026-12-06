@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="fa-IR">
+    <html lang="fa-IR" dir="rtl">
       <body>
         <Providers>{children}</Providers>
       </body>

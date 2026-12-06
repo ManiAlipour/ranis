@@ -1,5 +1,12 @@
+import Header from '../layouts/Header';
+
 function Providers({ children }: { children: React.ReactNode }) {
-  return <div>{children}</div>;
+  return (
+    <>
+      <Header />
+      {children}
+    </>
+  );
 }
 
 export default Providers;
