@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { FiArrowUpLeft, FiSearch, FiShoppingBag, FiX } from 'react-icons/fi';
 
 type Product = {
@@ -115,7 +115,7 @@ function HeaderSearch() {
     };
   }, [query, open]);
 
-  function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+  function onInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
     if (event.key === 'ArrowDown' && products.length) {
       event.preventDefault();
       setActiveIndex((index) => (index + 1) % products.length);
